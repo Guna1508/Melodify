@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm your email</title></head>
+<body style="margin:0;padding:0;background:#0b0b12;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0b12;padding:32px 12px;">
+<tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#16161f;border-radius:16px;overflow:hidden;">
+  <!-- Header -->
+  <tr><td align="center" style="background:linear-gradient(135deg,#7c3aed,#ec4899);padding:28px 24px;">
+    <div style="font-size:28px;font-weight:800;color:#ffffff;letter-spacing:.5px;">&#9835; Melodify</div>
+    <div style="font-size:13px;color:#f3e8ff;margin-top:4px;">Your music. Your way.</div>
+  </td></tr>
+  <!-- Body -->
+  <tr><td style="padding:36px 32px;color:#e5e7eb;">
+    <h1 style="margin:0 0 12px;font-size:22px;color:#ffffff;">Confirm your email</h1>
+    <p style="margin:0 0 8px;font-size:15px;line-height:1.6;">Hi there,</p>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.6;">Welcome to Melodify! Confirm your email address to finish creating your account.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto 24px;"><tr>
+      <td style="background:#7c3aed;border-radius:999px;">
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 36px;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Confirm my email</a>
+      </td></tr></table>
+    <p style="margin:0 0 6px;font-size:13px;color:#9ca3af;">Once confirmed, you can start streaming right away.</p>
+    <p style="margin:0 0 20px;font-size:13px;color:#9ca3af;">This link works once and expires soon. For your security, never share it.</p>
+    <p style="margin:0 0 4px;font-size:12px;color:#6b7280;">Button not working? Copy and paste this link into your browser:</p>
+    <p style="margin:0;font-size:12px;word-break:break-all;"><a href="{{ .ConfirmationURL }}" style="color:#a78bfa;">{{ .ConfirmationURL }}</a></p>
+    <hr style="border:none;border-top:1px solid #2a2a37;margin:28px 0 16px;">
+    <p style="margin:0;font-size:12px;color:#6b7280;">Sent to {{ .Email }}. If you didn't request this, you can safely ignore this email.</p>
+  </td></tr>
+  <!-- Footer -->
+  <tr><td align="center" style="background:#101018;padding:20px 24px;">
+    <p style="margin:0 0 6px;font-size:12px;color:#9ca3af;">&copy; 2026 Melodify. All rights reserved.</p>
+    <p style="margin:0;font-size:12px;color:#6b7280;"><a href="{{ .SiteURL }}" style="color:#a78bfa;text-decoration:none;">Open Melodify</a></p>
+  </td></tr>
+</table>
+</td></tr></table>
+</body></html>

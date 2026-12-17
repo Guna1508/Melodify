@@ -1,0 +1,690 @@
+/**
+ * MELODIFY Design Tokens - CSS Custom Properties
+ * Spotify-inspired Dark Theme with Light Mode Support
+ *
+ * Usage: Import in index.css or global stylesheet
+ * @import './styles/variables.css';
+ *
+ * All values mirror tailwind.config.js for consistency.
+ * Use CSS variables for dynamic theming (light/dark mode switching).
+ */
+
+:root {
+  /* ============================================================
+     COLOR PALETTE - Brand (Spotify Green)
+     ============================================================ */
+  --color-brand-green: #1DB954;
+  --color-brand-green-hover: #1ed760;
+  --color-brand-green-muted: #1aa34a;
+  --color-brand-green-subtle: #1DB95420; /* 12% opacity */
+
+  /* ============================================================
+     COLOR PALETTE - Surface (Dark Mode Base)
+     ============================================================ */
+  --color-surface-base: #121212;
+  --color-surface-elevated: #181818;
+  --color-surface-overlay: #282828;
+  --color-surface-highlight: #333333;
+  --color-surface-press: #404040;
+
+  /* ============================================================
+     COLOR PALETTE - Text (Dark Mode Base)
+     ============================================================ */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B3B3B3;
+  --color-text-tertiary: #727272;
+  --color-text-disabled: #525252;
+  --color-text-inverse: #121212; /* On brand green */
+
+  /* ============================================================
+     COLOR PALETTE - Borders
+     ============================================================ */
+  --color-border-subtle: #282828;
+  --color-border-default: #404040;
+  --color-border-strong: #525252;
+  --color-border-focus: #1DB954;
+
+  /* ============================================================
+     COLOR PALETTE - Semantic
+     ============================================================ */
+  --color-semantic-success: #1DB954;
+  --color-semantic-success-subtle: #1DB95420;
+  --color-semantic-warning: #FFB300;
+  --color-semantic-warning-subtle: #FFB30020;
+  --color-semantic-error: #E81E63;
+  --color-semantic-error-subtle: #E81E6320;
+  --color-semantic-info: #2196F3;
+  --color-semantic-info-subtle: #2196F320;
+
+  /* ============================================================
+     COLOR PALETTE - Overlay/Scrim
+     ============================================================ */
+  --color-overlay-50: rgba(0, 0, 0, 0.5);
+  --color-overlay-60: rgba(0, 0, 0, 0.6);
+  --color-overlay-70: rgba(0, 0, 0, 0.7);
+  --color-overlay-80: rgba(0, 0, 0, 0.8);
+  --color-backdrop-blur: rgba(18, 18, 18, 0.8);
+
+  /* ============================================================
+     SPACING SCALE (4px base unit)
+     ============================================================ */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Component-specific spacing */
+  --space-navbar-height: 4rem;        /* 64px */
+  --space-playerbar-height: 5.625rem; /* 90px */
+  --space-sidebar-collapsed: 4.5rem;  /* 72px */
+  --space-sidebar-expanded: 17.5rem;  /* 280px */
+
+  /* ============================================================
+     TYPOGRAPHY SCALE
+     ============================================================ */
+
+  /* Font Families */
+  --font-family-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Display Sizes */
+  --text-display-lg: clamp(2.5rem, 5vw, 4.5rem);
+  --text-display-lg-line-height: 1.1;
+  --text-display-lg-letter-spacing: -0.02em;
+  --text-display-lg-weight: 700;
+
+  --text-display-md: clamp(2rem, 4vw, 3.5rem);
+  --text-display-md-line-height: 1.15;
+  --text-display-md-letter-spacing: -0.01em;
+  --text-display-md-weight: 700;
+
+  --text-display-sm: clamp(1.75rem, 3vw, 2.5rem);
+  --text-display-sm-line-height: 1.2;
+  --text-display-sm-letter-spacing: 0;
+  --text-display-sm-weight: 700;
+
+  /* Heading Sizes */
+  --text-heading-lg: 1.75rem;   /* 28px */
+  --text-heading-lg-line-height: 1.3;
+  --text-heading-lg-letter-spacing: 0;
+  --text-heading-lg-weight: 700;
+
+  --text-heading-md: 1.5rem;    /* 24px */
+  --text-heading-md-line-height: 1.3;
+  --text-heading-md-letter-spacing: 0;
+  --text-heading-md-weight: 700;
+
+  --text-heading-sm: 1.25rem;   /* 20px */
+  --text-heading-sm-line-height: 1.4;
+  --text-heading-sm-letter-spacing: 0;
+  --text-heading-sm-weight: 600;
+
+  /* Body Sizes */
+  --text-body-lg: 1.125rem;     /* 18px */
+  --text-body-lg-line-height: 1.6;
+  --text-body-lg-letter-spacing: 0;
+  --text-body-lg-weight: 400;
+
+  --text-body-md: 1rem;         /* 16px */
+  --text-body-md-line-height: 1.5;
+  --text-body-md-letter-spacing: 0;
+  --text-body-md-weight: 400;
+
+  --text-body-sm: 0.875rem;     /* 14px */
+  --text-body-sm-line-height: 1.5;
+  --text-body-sm-letter-spacing: 0;
+  --text-body-sm-weight: 400;
+
+  /* Caption & Overline */
+  --text-caption: 0.75rem;      /* 12px */
+  --text-caption-line-height: 1.5;
+  --text-caption-letter-spacing: 0.01em;
+  --text-caption-weight: 400;
+
+  --text-overline: 0.75rem;     /* 12px */
+  --text-overline-line-height: 1.5;
+  --text-overline-letter-spacing: 0.1em;
+  --text-overline-weight: 600;
+  --text-overline-transform: uppercase;
+
+  /* ============================================================
+     BORDER RADIUS SCALE
+     ============================================================ */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Component radii */
+  --radius-button: var(--radius-full);
+  --radius-card: var(--radius-xl);
+  --radius-input: var(--radius-lg);
+  --radius-modal: var(--radius-2xl);
+  --radius-dropdown: var(--radius-lg);
+  --radius-tooltip: var(--radius-md);
+  --radius-avatar: var(--radius-full);
+  --radius-avatar-square: var(--radius-md);
+  --radius-progress: var(--radius-full);
+
+  /* ============================================================
+     SHADOW / ELEVATION SCALE
+     ============================================================ */
+  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-elevation-2: 0 4px 6px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-elevation-3: 0 10px 15px rgba(0, 0, 0, 0.6), 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-elevation-4: 0 20px 25px rgba(0, 0, 0, 0.7), 0 10px 10px rgba(0, 0, 0, 0.5);
+
+  --shadow-glow-green: 0 0 20px rgba(29, 185, 84, 0.3);
+  --shadow-glow-green-lg: 0 0 40px rgba(29, 185, 84, 0.4);
+
+  --shadow-focus: 0 0 0 2px var(--color-surface-base), 0 0 0 4px var(--color-brand-green);
+  --shadow-focus-inset: inset 0 0 0 2px var(--color-brand-green);
+
+  /* Component shadows */
+  --shadow-playerbar: var(--shadow-elevation-4);
+  --shadow-sidebar: 0 0 20px rgba(0, 0, 0, 0.5);
+  --shadow-modal: var(--shadow-elevation-4);
+  --shadow-dropdown: var(--shadow-elevation-3);
+  --shadow-tooltip: var(--shadow-elevation-2);
+  --shadow-toast: var(--shadow-elevation-3);
+  --shadow-card-hover: var(--shadow-elevation-2);
+  --shadow-card-active: var(--shadow-elevation-1);
+
+  /* ============================================================
+     TRANSITION / ANIMATION DURATIONS
+     ============================================================ */
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+
+  /* Timing Functions */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Component transitions */
+  --transition-colors: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    fill var(--duration-fast) var(--ease-standard),
+    stroke var(--duration-fast) var(--ease-standard);
+  --transition-transform: transform var(--duration-fast) var(--ease-standard);
+  --transition-opacity: opacity var(--duration-fast) var(--ease-standard);
+  --transition-shadow: box-shadow var(--duration-fast) var(--ease-standard);
+  --transition-all: all var(--duration-normal) var(--ease-standard);
+
+  /* ============================================================
+     Z-INDEX SCALE
+     ============================================================ */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-navbar: 300;
+  --z-playerbar: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+  --z-expanded-player: 900;
+
+  /* ============================================================
+     BREAKPOINTS (Mirror Tailwind defaults)
+     ============================================================ */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Container max-widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+
+  /* ============================================================
+     COMPONENT-SPECIFIC TOKENS
+     ============================================================ */
+
+  /* Button */
+  --btn-height-sm: 2rem;      /* 32px */
+  --btn-height-md: 2.5rem;    /* 40px */
+  --btn-height-lg: 3rem;      /* 48px */
+  --btn-height-xl: 3.5rem;    /* 56px */
+  --btn-padding-x-sm: 0.75rem;
+  --btn-padding-x-md: 1rem;
+  --btn-padding-x-lg: 1.5rem;
+  --btn-padding-x-xl: 2rem;
+  --btn-font-size: var(--text-body-sm);
+  --btn-font-weight: var(--font-weight-medium);
+  --btn-border-radius: var(--radius-button);
+
+  /* Input */
+  --input-height-sm: 2rem;
+  --input-height-md: 2.5rem;
+  --input-height-lg: 3rem;
+  --input-padding-x: 1rem;
+  --input-font-size: var(--text-body-md);
+  --input-border-width: 1px;
+  --input-border-radius: var(--radius-input);
+  --input-placeholder-color: var(--color-text-tertiary);
+
+  /* Card */
+  --card-padding: var(--space-4);
+  --card-gap: var(--space-3);
+  --card-border-width: 1px;
+
+  /* Avatar */
+  --avatar-size-xs: 1.5rem;   /* 24px */
+  --avatar-size-sm: 2rem;     /* 32px */
+  --avatar-size-md: 2.5rem;   /* 40px */
+  --avatar-size-lg: 3rem;     /* 48px */
+  --avatar-size-xl: 4rem;     /* 64px */
+  --avatar-size-2xl: 5rem;    /* 80px */
+
+  /* Progress Bar */
+  --progress-height: 4px;
+  --progress-thumb-size: 12px;
+  --progress-thumb-size-hover: 16px;
+  --progress-radius: var(--radius-progress);
+  --progress-buffer-opacity: 0.3;
+
+  /* Volume Slider */
+  --volume-height: 4px;
+  --volume-thumb-size: 12px;
+  --volume-width: 80px;
+  --volume-width-expanded: 120px;
+
+  /* Sidebar */
+  --sidebar-width-collapsed: var(--space-sidebar-collapsed);
+  --sidebar-width-expanded: var(--space-sidebar-expanded);
+  --sidebar-transition: width var(--duration-normal) var(--ease-standard);
+
+  /* Modal */
+  --modal-max-width-sm: 320px;
+  --modal-max-width-md: 448px;
+  --modal-max-width-lg: 560px;
+  --modal-max-width-xl: 720px;
+  --modal-max-width-full: calc(100vw - 2rem);
+  --modal-border-radius: var(--radius-modal);
+  --modal-padding: var(--space-6);
+
+  /* Dropdown */
+  --dropdown-min-width: 160px;
+  --dropdown-max-width: 280px;
+  --dropdown-item-height: 36px;
+  --dropdown-item-padding-x: var(--space-3);
+  --dropdown-border-radius: var(--radius-dropdown);
+
+  /* Tooltip */
+  --tooltip-font-size: var(--text-caption);
+  --tooltip-padding-x: var(--space-2);
+  --tooltip-padding-y: var(--space-1);
+  --tooltip-border-radius: var(--radius-tooltip);
+  --tooltip-offset: 8px;
+
+  /* Toast */
+  --toast-min-width: 280px;
+  --toast-max-width: 400px;
+  --toast-padding: var(--space-4);
+  --toast-border-radius: var(--radius-card);
+  --toast-gap: var(--space-2);
+
+  /* Skeleton */
+  --skeleton-base-color: var(--color-surface-highlight);
+  --skeleton-highlight-color: var(--color-surface-press);
+  --skeleton-animation-duration: 1.5s;
+
+  /* ============================================================
+     PLAYER-SPECIFIC TOKENS
+     ============================================================ */
+  --player-bar-height: var(--space-playerbar-height);
+  --player-artwork-size-sm: 48px;
+  --player-artwork-size-md: 56px;
+  --player-artwork-size-lg: 64px;
+  --player-expanded-artwork-size: 280px;
+  --player-progress-height: var(--progress-height);
+  --player-volume-width: var(--volume-width);
+
+  /* ============================================================
+     ACCESSIBILITY TOKENS
+     ============================================================ */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-brand-green);
+  --focus-ring-offset-color: var(--color-surface-base);
+
+  --skip-link-bg: var(--color-surface-base);
+  --skip-link-color: var(--color-text-primary);
+  --skip-link-padding: var(--space-4);
+  --skip-link-z-index: 10000;
+
+  /* ============================================================
+     SCROLLBAR TOKENS
+     ============================================================ */
+  --scrollbar-width: 8px;
+  --scrollbar-track-bg: transparent;
+  --scrollbar-thumb-bg: var(--color-border-strong);
+  --scrollbar-thumb-hover-bg: var(--color-text-tertiary);
+  --scrollbar-thumb-radius: var(--radius-full);
+  --scrollbar-corner-bg: transparent;
+
+  /* ============================================================
+     SELECTION TOKENS
+     ============================================================ */
+  --selection-bg: var(--color-brand-green-subtle);
+  --selection-color: var(--color-text-primary);
+}
+
+/* ============================================================
+   LIGHT MODE OVERRIDES
+   ============================================================ */
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    --color-surface-base: #FFFFFF;
+    --color-surface-elevated: #F5F5F5;
+    --color-surface-overlay: #EAEAEA;
+    --color-surface-highlight: #E0E0E0;
+    --color-surface-press: #D0D0D0;
+
+    --color-text-primary: #121212;
+    --color-text-secondary: #4A4A4A;
+    --color-text-tertiary: #8A8A8A;
+    --color-text-disabled: #B0B0B0;
+
+    --color-border-subtle: #E0E0E0;
+    --color-border-default: #D0D0D0;
+    --color-border-strong: #B0B0B0;
+
+    --color-overlay-50: rgba(0, 0, 0, 0.3);
+    --color-overlay-60: rgba(0, 0, 0, 0.4);
+    --color-overlay-70: rgba(0, 0, 0, 0.5);
+    --color-overlay-80: rgba(0, 0, 0, 0.6);
+    --color-backdrop-blur: rgba(255, 255, 255, 0.8);
+
+    --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-elevation-2: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-elevation-3: 0 10px 15px rgba(0, 0, 0, 0.12), 0 4px 6px rgba(0, 0, 0, 0.08);
+    --shadow-elevation-4: 0 20px 25px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.1);
+
+    --focus-ring-offset-color: var(--color-surface-base);
+    --skip-link-bg: var(--color-surface-base);
+    --selection-bg: var(--color-brand-green-subtle);
+
+    --skeleton-base-color: var(--color-surface-overlay);
+    --skeleton-highlight-color: var(--color-surface-highlight);
+  }
+}
+
+/* ============================================================
+   FORCED COLORS MODE (High Contrast)
+   ============================================================ */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border-subtle: currentColor;
+    --color-border-default: currentColor;
+    --color-border-strong: currentColor;
+
+    --shadow-elevation-1: none;
+    --shadow-elevation-2: none;
+    --shadow-elevation-3: none;
+    --shadow-elevation-4: none;
+
+    --focus-ring-width: 3px;
+    --focus-ring-color: currentColor;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-slower: 0.01ms;
+
+    --skeleton-animation-duration: 0.01ms;
+  }
+}
+
+/* ============================================================
+   DARK MODE CLASS (Explicit toggle via .dark class)
+   ============================================================ */
+.dark {
+  /* Dark mode is default, but explicit class ensures consistency */
+  --color-surface-base: #121212;
+  --color-surface-elevated: #181818;
+  --color-surface-overlay: #282828;
+  --color-surface-highlight: #333333;
+  --color-surface-press: #404040;
+
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B3B3B3;
+  --color-text-tertiary: #727272;
+  --color-text-disabled: #525252;
+
+  --color-border-subtle: #282828;
+  --color-border-default: #404040;
+  --color-border-strong: #525252;
+
+  --color-overlay-50: rgba(0, 0, 0, 0.5);
+  --color-overlay-60: rgba(0, 0, 0, 0.6);
+  --color-overlay-70: rgba(0, 0, 0, 0.7);
+  --color-overlay-80: rgba(0, 0, 0, 0.8);
+  --color-backdrop-blur: rgba(18, 18, 18, 0.8);
+
+  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-elevation-2: 0 4px 6px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-elevation-3: 0 10px 15px rgba(0, 0, 0, 0.6), 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-elevation-4: 0 20px 25px rgba(0, 0, 0, 0.7), 0 10px 10px rgba(0, 0, 0, 0.5);
+
+  --focus-ring-offset-color: var(--color-surface-base);
+  --selection-bg: var(--color-brand-green-subtle);
+  --skeleton-base-color: var(--color-surface-highlight);
+  --skeleton-highlight-color: var(--color-surface-press);
+}
+
+/* ============================================================
+   LIGHT MODE CLASS (Explicit toggle via .light class)
+   ============================================================ */
+.light {
+  --color-surface-base: #FFFFFF;
+  --color-surface-elevated: #F5F5F5;
+  --color-surface-overlay: #EAEAEA;
+  --color-surface-highlight: #E0E0E0;
+  --color-surface-press: #D0D0D0;
+
+  --color-text-primary: #121212;
+  --color-text-secondary: #4A4A4A;
+  --color-text-tertiary: #8A8A8A;
+  --color-text-disabled: #B0B0B0;
+
+  --color-border-subtle: #E0E0E0;
+  --color-border-default: #D0D0D0;
+  --color-border-strong: #B0B0B0;
+
+  --color-overlay-50: rgba(0, 0, 0, 0.3);
+  --color-overlay-60: rgba(0, 0, 0, 0.4);
+  --color-overlay-70: rgba(0, 0, 0, 0.5);
+  --color-overlay-80: rgba(0, 0, 0, 0.6);
+  --color-backdrop-blur: rgba(255, 255, 255, 0.8);
+
+  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-elevation-2: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-elevation-3: 0 10px 15px rgba(0, 0, 0, 0.12), 0 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-elevation-4: 0 20px 25px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.1);
+
+  --focus-ring-offset-color: var(--color-surface-base);
+  --selection-bg: var(--color-brand-green-subtle);
+  --skeleton-base-color: var(--color-surface-overlay);
+  --skeleton-highlight-color: var(--color-surface-highlight);
+}
+
+/* ============================================================
+   UTILITY CLASSES (For direct CSS usage without Tailwind)
+   ============================================================ */
+
+/* Text color utilities */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary { color: var(--color-text-tertiary); }
+.text-disabled { color: var(--color-text-disabled); }
+.text-brand { color: var(--color-brand-green); }
+.text-success { color: var(--color-semantic-success); }
+.text-warning { color: var(--color-semantic-warning); }
+.text-error { color: var(--color-semantic-error); }
+.text-info { color: var(--color-semantic-info); }
+
+/* Background utilities */
+.bg-base { background-color: var(--color-surface-base); }
+.bg-elevated { background-color: var(--color-surface-elevated); }
+.bg-overlay { background-color: var(--color-surface-overlay); }
+.bg-highlight { background-color: var(--color-surface-highlight); }
+.bg-press { background-color: var(--color-surface-press); }
+.bg-brand { background-color: var(--color-brand-green); }
+.bg-brand-subtle { background-color: var(--color-brand-green-subtle); }
+.bg-success-subtle { background-color: var(--color-semantic-success-subtle); }
+.bg-warning-subtle { background-color: var(--color-semantic-warning-subtle); }
+.bg-error-subtle { background-color: var(--color-semantic-error-subtle); }
+.bg-info-subtle { background-color: var(--color-semantic-info-subtle); }
+
+/* Border utilities */
+.border-subtle { border-color: var(--color-border-subtle); }
+.border-default { border-color: var(--color-border-default); }
+.border-strong { border-color: var(--color-border-strong); }
+.border-focus { border-color: var(--color-border-focus); }
+
+/* Shadow utilities */
+.shadow-e1 { box-shadow: var(--shadow-elevation-1); }
+.shadow-e2 { box-shadow: var(--shadow-elevation-2); }
+.shadow-e3 { box-shadow: var(--shadow-elevation-3); }
+.shadow-e4 { box-shadow: var(--shadow-elevation-4); }
+.shadow-glow { box-shadow: var(--shadow-glow-green); }
+.shadow-glow-lg { box-shadow: var(--shadow-glow-green-lg); }
+
+/* Radius utilities */
+.rounded-none { border-radius: var(--radius-none); }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-2xl { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* Transition utilities */
+.transition-colors { transition: var(--transition-colors); }
+.transition-transform { transition: var(--transition-transform); }
+.transition-opacity { transition: var(--transition-opacity); }
+.transition-shadow { transition: var(--transition-shadow); }
+.transition-all { transition: var(--transition-all); }
+
+/* Focus ring utility */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-color),
+    0 0 0 calc(var(--focus-ring-width) + var(--focus-ring-offset)) var(--focus-ring-offset-color);
+}
+
+/* Skip link utility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--skip-link-padding);
+  background: var(--skip-link-bg);
+  color: var(--skip-link-color);
+  z-index: var(--skip-link-z-index);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+}
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* Scrollbar utility */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-bg) var(--scrollbar-track-bg);
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-bg);
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: var(--scrollbar-thumb-radius);
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover-bg);
+}
+.scrollbar-thin::-webkit-scrollbar-corner {
+  background: var(--scrollbar-corner-bg);
+}
+
+/* Selection utility */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-color);
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  :root {
+    --color-surface-base: #FFFFFF;
+    --color-text-primary: #000000;
+    --color-text-secondary: #333333;
+    --color-border-default: #CCCCCC;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .player-bar,
+  .sidebar,
+  .header,
+  .toast-container,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+}

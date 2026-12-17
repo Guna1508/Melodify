@@ -1,0 +1,262 @@
+```mermaid
+%% MELODIFY - System Architecture Diagram
+%% Render at: https://mermaid.live or VS Code Mermaid Preview
+
+graph TB
+    subgraph "User Layer"
+        U[👤 User\nBrowser / Mobile]
+    end
+
+    subgraph "Frontend Hosting\nCloudflare Pages (Free)"
+        CF[☁️ Cloudflare Pages\nReact + Vite + TypeScript\nUnlimited Bandwidth]
+    end
+
+    subgraph "Client Application\nReact 18 + Tailwind + Zustand"
+        direction TB
+        APP[🎵 Melodify SPA]
+
+        subgraph "State Management"
+            ZUSTAND[🗃️ Zustand Stores\n• Player Store\n• UI Store\n• Auth Store]
+            TANSTACK[📡 TanStack Query\n• Server State\n• Caching\n• Mutations]
+        end
+
+        subgraph "Core Features"
+            PLAYER[🎧 Global Audio Player\nHTML5 Audio API\nMedia Session API]
+            ROUTER[🛣️ React Router\nProtected Routes]
+            AUTH_UI[🔐 Auth UI\nLogin/Register/Forgot]
+        end
+
+        subgraph "Pages"
+            HOME[🏠 Home\nRecommendations]
+            EXPLORE[🔍 Explore\nBrowse Catalog]
+            SEARCH[🔎 Search\nDebounced + Suggestions]
+            LIBRARY[📚 Library\nPlaylists/Liked/History]
+            ARTIST[🎤 Artist Page]
+            ALBUM[💿 Album Page]
+            PLAYLIST[📋 Playlist Page]
+            PROFILE[👤 Profile/Settings]
+            ADMIN[⚙️ Admin Catalog]
+        end
+    end
+
+    subgraph "Backend Services\nSupabase (Free Tier)"
+        direction TB
+        SUPABASE[🗄️ Supabase Platform]
+
+        subgraph "Authentication"
+            AUTH[🔑 Supabase Auth\n• Email/Password\n• OAuth Providers\n• JWT Tokens\n• 50K MAU Free]
+        end
+
+        subgraph "Database\nPostgreSQL + RLS"
+            DB[(📊 PostgreSQL\n500 MB Free\n• profiles\n• songs\n• artists\n• albums\n• playlists\n• liked_songs\n• history\n• settings)]
+            RLS[🛡️ Row Level Security\n• User data isolation\n• Admin catalog control\n• Public catalog read]
+        end
+
+        subgraph "Edge Functions\n(Deno Runtime)"
+            EDGE[⚡ Edge Functions\n500K invocations/mo\n• Signed Cloudinary Uploads\n• Admin Operations\n• Cron Jobs\n• Webhooks]
+        end
+
+        subgraph "Realtime"
+            REALTIME[📡 Realtime\n200 concurrent\n• Listening Activity\n• Collaborative Features]
+        end
+    end
+
+    subgraph "Media Storage & Delivery\nCloudinary (Free Tier)"
+        direction TB
+        CLOUDINARY[☁️ Cloudinary\n25 GB Storage / 25 GB BW/mo]
+
+        subgraph "Folder Structure"
+            AUDIO[🎵 /melodify/audio/songs/\nMP3/M4A/OGG\nOptimized Delivery]
+            ARTWORK[🖼️ /melodify/artwork/\nAlbums, Artists, Playlists\nResponsive Variants]
+            AVATARS[👤 /melodify/avatars/\nUser Profiles]
+        end
+
+        subgraph "Delivery Features"
+            TRANSFORM[🔄 Auto Transform\n• f_auto (format)\n• q_auto:low (quality)\n• br_128k (bitrate)\n• Responsive Images]
+            CDN[🌍 Global CDN\nFast Audio Streaming\nRange Requests Support]
+        end
+    end
+
+    subgraph "Open-Source Music\n(Optional Adapters)"
+        PROVIDERS[🔌 Provider Adapters]
+        JAMENDO[🎵 Jamendo API]
+        FMA[🎵 Free Music Archive]
+        ARCHIVE[🎵 Internet Archive]
+        OPENVERSE[🎵 Openverse]
+        PIXABAY[🎵 Pixabay Music]
+    end
+
+    subgraph "Development & Deployment"
+        GITHUB[📦 GitHub\nSource + CI/CD]
+        VITE[⚡ Vite Dev Server\nHMR + TypeScript]
+        VITEST[🧪 Vitest + RTL\nUnit/Integration Tests]
+        PLAYWRIGHT[🎭 Playwright\nE2E Tests]
+    end
+
+    %% Connections
+    U -->|HTTPS| CF
+    CF -->|Serves| APP
+
+    APP -->|Supabase Client| AUTH
+    APP -->|Supabase Client| DB
+    APP -->|Supabase Client| REALTIME
+    APP -->|HTTP/HTTPS| EDGE
+
+    APP -->|Direct Media URLs| CDN
+    CDN --> AUDIO
+    CDN --> ARTWORK
+    CDN --> AVATARS
+
+    EDGE -->|Admin API| CLOUDINARY
+    EDGE -->|Service Role| DB
+
+    APP -->|Provider Adapters| PROVIDERS
+    PROVIDERS --> JAMENDO
+    PROVIDERS --> FMA
+    PROVIDERS --> ARCHIVE
+    PROVIDERS --> OPENVERSE
+    PROVIDERS --> PIXABAY
+
+    GITHUB -->|Push| CF
+    GITHUB -->|CI/CD| VITEST
+    GITHUB -->|CI/CD| PLAYWRIGHT
+    VITE -->|Local Dev| APP
+
+    %% Styling
+    classDef frontend fill:#1e1e2e,color:#cdd6f4,stroke:#89b4fa
+    classDef backend fill:#181825,color:#a6adc8,stroke:#f9e2af
+    classDef media fill:#1e1e2e,color:#cdd6f4,stroke:#a6e3a1
+    classDef external fill:#1e1e2e,color:#cdd6f4,stroke:#f38ba8
+    classDef dev fill:#181825,color:#a6adc8,stroke:#fab387
+
+    class CF,APP,ZUSTAND,TANSTACK,PLAYER,ROUTER,AUTH_UI,HOME,EXPLORE,SEARCH,LIBRARY,ARTIST,ALBUM,PLAYLIST,PROFILE,ADMIN frontend
+    class SUPABASE,AUTH,DB,RLS,EDGE,REALTIME backend
+    class CLOUDINARY,AUDIO,ARTWORK,AVATARS,TRANSFORM,CDN media
+    class PROVIDERS,JAMENDO,FMA,ARCHIVE,OPENVERSE,PIXABAY external
+    class GITHUB,VITE,VITEST,PLAYWRIGHT dev
+```
+
+```mermaid
+%% MELODIFY - Data Flow: Play a Song
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as React UI
+    participant Store as Zustand Player Store
+    participant Audio as HTML5 Audio
+    participant Supabase as Supabase
+    participant Cloudinary as Cloudinary CDN
+
+    User->>UI: Clicks Play on Song
+    UI->>Store: setCurrentTrack(song)
+    Store->>Audio: audio.src = song.audioUrl
+    Audio->>Cloudinary: GET /video/upload/.../song.mp3 (Range Request)
+    Cloudinary-->>Audio: 206 Partial Content (Audio Stream)
+    Audio-->>User: 🎵 Audio Playback Starts
+
+    par Background Tracking
+        Store->>Supabase: INSERT recently_played
+        Store->>Supabase: INSERT listening_history
+        Supabase-->>Store: Success
+    end
+
+    Note over Audio,Cloudinary: Cloudinary delivers via<br/>global CDN with range requests<br/>for seeking/streaming
+```
+
+```mermaid
+%% MELODIFY - Data Flow: Admin Adds Song
+sequenceDiagram
+    autonumber
+    actor Admin
+    participant Dashboard as Cloudinary Dashboard
+    participant EdgeFn as Supabase Edge Function
+    participant DB as Supabase DB
+    participant UI as Melodify UI
+
+    Admin->>Dashboard: Upload audio file
+    Dashboard-->>Admin: Returns public_id + URL
+
+    Admin->>UI: Open Admin Panel → Add Song
+    Admin->>UI: Fill metadata + paste public_id
+    UI->>EdgeFn: POST /admin/songs (signed upload not needed - manual)
+    EdgeFn->>DB: INSERT songs (with public_id, audio_url)
+    DB-->>EdgeFn: Song created
+    EdgeFn-->>UI: Success
+    UI-->>Admin: Song appears in catalog
+
+    Note over UI,DB: Frontend NEVER has Cloudinary API secrets
+    Note over EdgeFn,DB: Edge Function uses service role for admin writes
+```
+
+```mermaid
+%% MELODIFY - Database ER Diagram
+erDiagram
+    PROFILES ||--o{ PLAYLISTS : owns
+    PROFILES ||--o{ LIKED_SONGS : likes
+    PROFILES ||--o{ SAVED_ALBUMS : saves
+    PROFILES ||--o{ FOLLOWED_ARTISTS : follows
+    PROFILES ||--o{ RECENTLY_PLAYED : "recently played"
+    PROFILES ||--o{ LISTENING_HISTORY : "full history"
+    PROFILES ||--|| USER_SETTINGS : has
+
+    ARTISTS ||--o{ ALBUMS : "releases"
+    ARTISTS ||--o{ SONGS : "performs"
+    ALBUMS ||--o{ SONGS : contains
+
+    PLAYLISTS ||--o{ PLAYLIST_SONGS : contains
+    SONGS ||--o{ PLAYLIST_SONGS : "in playlist"
+
+    SONGS {
+        uuid id PK
+        text title
+        uuid artist_id FK
+        uuid album_id FK
+        text cloudinary_public_id
+        text audio_url
+        text artwork_url
+        int duration
+        text genre
+        date release_date
+        int track_number
+        text source
+        text license_name
+        text attribution
+        bool is_explicit
+        bigint play_count
+    }
+
+    ARTISTS {
+        uuid id PK
+        text name
+        text biography
+        text image_url
+        text banner_url
+    }
+
+    ALBUMS {
+        uuid id PK
+        text title
+        uuid artist_id FK
+        text artwork_url
+        date release_date
+        text description
+    }
+
+    PLAYLISTS {
+        uuid id PK
+        uuid user_id FK
+        text name
+        text description
+        text artwork_url
+        bool is_public
+    }
+
+    PROFILES {
+        uuid id PK,FK
+        text username UK
+        text full_name
+        text avatar_url
+        text bio
+        bool is_admin
+    }
+```
